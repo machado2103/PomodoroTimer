@@ -1,0 +1,32 @@
+<div class="settings">
+    <h1> Settings </h1>
+
+    <div class="setting-row">
+        <label> Working Time (minutes)</label>  
+        <input
+            type="number"
+            value={{this.timerSettings.workMinutes}}     {{!-- the workMinutes connects the input value into a route variable. --}}
+            {{on "input" this.updateWork}}
+            min = "1"
+            max = "120"
+        />
+    </div>
+
+    <div class="setting-row">
+        <label> Rest Time (minutes)</label>  
+        <input
+            type="number"
+            value={{this.timerSettings.breakMinutes}}     {{!-- the workMinutes connects the input value into a route variable. --}}
+            {{on "input" this.updateBreak}}
+            min = "5"
+            max = "60"
+        />
+    </div>
+
+    <button type="button" {{on "click" this.save}}>
+    Save
+    </button>
+
+    <LinkTo @route="index"> ← Back to Timer</LinkTo>
+
+</div>

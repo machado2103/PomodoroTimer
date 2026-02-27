@@ -1,0 +1,28 @@
+<div class="stats-page">
+  <h1>Statistics</h1>
+
+  {{#if this.isLoading}}
+    <p class="loading">Loading...</p>
+  {{else}}
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <span class="stat-value">{{this.todayHours}}</span>
+        <span class="stat-label">Hours today</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-value">{{this.weekHours}}</span>
+        <span class="stat-label">Hours this week</span>
+      </div>
+
+      <div class="stat-card">
+        <span class="stat-value">{{this.totalHours}}</span>
+        <span class="stat-label">Total hours</span>
+      </div>
+
+    </div>
+  {{/if}}
+
+  <LinkTo @route="index">← Back to Timer</LinkTo>
+</div>

@@ -1,0 +1,53 @@
+<div class="pomodoro">
+
+  <h1>Pomodoro Timer</h1>
+
+  <h2 class={{if this.timerState.isWorkSession "label-work" "label-break"}}>
+    {{this.timerState.sessionLabel}}
+  </h2>
+
+  <div class="timer-display {{if this.timerState.isWorkSession 'color-work' 'color-break'}}">
+    {{this.timerState.formattedTime}}
+  </div>
+
+  <p>Cycles done: {{this.timerState.cycleCount}}</p>
+
+  <div class="controls">
+    <button
+      type="button"
+      {{on "click" this.start}}
+      disabled={{this.timerState.isRunning}}
+    >
+      Start
+    </button>
+    <button
+      type="button"
+      {{on "click" this.pause}}
+      disabled={{this.timerState.isNotRunning}}
+    >
+      Pause
+    </button>
+    <button type="button" {{on "click" this.reset}}>
+      Reset
+    </button>
+  </div>
+
+  {{#if this.timerState.isRunning}}
+    <p class="status">⏳ Counting...</p>
+  {{else}}
+    <p class="status">⏸ Paused</p>
+  {{/if}}
+
+  {{#if this.timerSettings.history.length}}
+    <div class="history">
+      <h3>History</h3>
+      {{#each this.timerSettings.history as |entry|}}
+        <div class="history-entry {{entry.type}}">
+          {{entry.label}}
+          <span class="history-time">{{entry.time}}</span>
+        </div>
+      {{/each}}
+    </div>
+  {{/if}}
+
+</div>
